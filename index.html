@@ -480,7 +480,7 @@ const SITE={
   fiverr:'https://www.fiverr.com/mehreenjamsh277',
   // Contact form: create a free form at formspree.io and paste its endpoint here,
   // e.g. 'https://formspree.io/f/abcdwxyz'. Until then the form offers email instead.
-  formEndpoint:'',
+  formEndpoint:'https://formsubmit.co/ajax/mj.techworld26@gmail.com',
 
   industries:['Healthcare technology','Pharmacy education','AI-powered learning','EdTech platforms','Medical eLearning','Digital health concepts','Academy websites'],
 
@@ -689,7 +689,7 @@ form.addEventListener('input',e=>{const l=e.target.closest('label');if(l&&l.clas
 form.addEventListener('submit',async e=>{
  e.preventDefault();msg.className='msg';
  if(!check()){const f=form.querySelector('.bad input,.bad textarea');if(f)f.focus();return}
- const data={name:$('#n').value.trim(),email:$('#e').value.trim(),organization:$('#o').value.trim(),project_type:$('#t').value,description:$('#d').value.trim()};
+ const data={name:$('#n').value.trim(),email:$('#e').value.trim(),organization:$('#o').value.trim(),project_type:$('#t').value,description:$('#d').value.trim(),_subject:'New portfolio enquiry: '+$('#t').value,_template:'table'};
  const body=`Name: ${data.name}\nEmail: ${data.email}\nOrganization: ${data.organization||'-'}\nProject type: ${data.project_type}\n\n${data.description}`;
  const mailto='mailto:'+SITE.email+'?subject='+encodeURIComponent('Project enquiry: '+data.project_type)+'&body='+encodeURIComponent(body);
  if(!SITE.formEndpoint){msg.className='msg no';msg.innerHTML=`Online sending isn't set up yet. Please email your enquiry to <b>${esc(SITE.email)}</b>. <a href="${esc(mailto)}">Open it in your email app</a>.`;return}
