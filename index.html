@@ -476,7 +476,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 const SITE={
   email:'mj.techworld26@gmail.com',
   linkedin:'',          // e.g. 'https://www.linkedin.com/in/your-profile' — button appears when filled
-  whatsapp:'',          // e.g. '966500000000' (country code, no +) — card appears when filled
+  whatsapp:'923350380705',          // e.g. '966500000000' (country code, no +) — card appears when filled
   fiverr:'https://www.fiverr.com/mehreenjamsh277',
   // Contact form: create a free form at formspree.io and paste its endpoint here,
   // e.g. 'https://formspree.io/f/abcdwxyz'. Until then the form offers email instead.
@@ -670,9 +670,10 @@ $('#tt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 
 /* ---------- contact ---------- */
 if(SITE.linkedin)$('#ctab').insertAdjacentHTML('beforeend',`<a class="btn g" href="${esc(SITE.linkedin)}" target="_blank" rel="noopener">Connect on LinkedIn</a>`);
+if(SITE.whatsapp)$('#ctab').insertAdjacentHTML('beforeend',`<a class="btn g" href="https://wa.me/${esc(SITE.whatsapp)}" target="_blank" rel="noopener">Chat on WhatsApp</a>`);
 $('#ctab').insertAdjacentHTML('beforeend',`<a class="btn g" href="#cw">Contact Me</a>`);
 let cw=`<div><span class="ic">${ICONS.mail}</span><span><small>Email</small><b>${esc(SITE.email)}</b></span><button type="button" id="cp">Copy</button></div>`;
-if(SITE.whatsapp)cw+=`<a href="https://wa.me/${esc(SITE.whatsapp)}" target="_blank" rel="noopener"><span class="ic">${ICONS.wa}</span><span><small>WhatsApp</small><b>+${esc(SITE.whatsapp)}</b></span></a>`;
+if(SITE.whatsapp)cw+=`<a href="https://wa.me/${esc(SITE.whatsapp)}" target="_blank" rel="noopener"><span class="ic">${ICONS.wa}</span><span><small>WhatsApp</small><b>+${esc(SITE.whatsapp.replace(/^(\d{2})(\d{3})(\d+)$/,'$1 $2 $3'))}</b></span></a>`;
 if(SITE.linkedin)cw+=`<a href="${esc(SITE.linkedin)}" target="_blank" rel="noopener"><span class="ic">${ICONS.in}</span><span><small>LinkedIn</small><b>Connect with me</b></span></a>`;
 if(SITE.fiverr)cw+=`<a href="${esc(SITE.fiverr)}" target="_blank" rel="noopener"><span class="ic">${ICONS.bag}</span><span><small>Fiverr</small><b>View my gigs</b></span></a>`;
 $('#cw').innerHTML=cw;
